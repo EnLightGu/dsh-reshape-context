@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reshape context",
+    "description": "Per-turn checkpoint compaction for DSH coding conversations. Replaces only the current turn with a compact checkpoint and keeps older checkpoints intact. It can choose the summary output budget from the original turn size and offers three compression levels: detailed, balanced and compact. Open the standalone settings page from Reshape context in the left sidebar or Settings → Reshape context; a compact switch also sits beside the conversation composer."
+  }
+}

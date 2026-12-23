@@ -1,0 +1,21 @@
+# dsh-reshape-context replaces the stock compaction service provider.
+# The stock command plugin keeps working: it calls ctx.compaction.compactNow.
+
+# Disable only the old provider row. Do not point its name at another module:
+# the patch loader treats `name` as an assertion, not as a rename.
+- id: compaction-basic
+  disabled: true
+
+# Insert our provider under a new, unique id.
+- insert:
+    - id: reshape-context-compaction
+      name: dsh-reshape-context
+      config:
+        mode: auto
+        enabled: true
+        maxOutputTokens: 8192
+        summaryBudgetMode: auto
+        compressionLevel: balanced
+        maxRepairAttempts: 1
+        timeoutMs: 60000
+        auto: false
